@@ -33,7 +33,7 @@ Land sites and gallery photos for the home page are arrays (`SITES`, `PHOTOS`) a
 - WhatsApp: +233 20 815 3639 (the form sends to wa.me/233208153639)
 - Office: Kubekro No. 2, Cemetery Junction, Kpone Katamanso Municipal Assembly, Greater Accra
 - Hours: Mon to Fri 8am to 5pm, Sat 8am to 2pm
-- No email address yet. Don't make one up.
+- Email: info@goodlifetimerealestate.com (top bar on larger screens, contact section, footer)
 
 ## Design
 - Fonts: Montserrat (headings, 800) and Nunito Sans (body), from Google Fonts.
