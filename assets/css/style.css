@@ -1,0 +1,243 @@
+/* VOICE: warm, plain-spoken, family-first; a company you would trust with your savings
+   IDEA: a sales brochure from a Ghanaian estate office: a cover scene, then pages you flip by tab
+   PICTURE: the logo's two gabled houses sitting on a rolling blue wave of land, drawn large
+   COLOUR and TYPE: royal blue fields, deep ink-blue, white, one bright sky accent; Montserrat 800 + Nunito Sans
+   LAYOUT: full-width cover, tabbed service panel, land board, sliding gallery, FAQ, contact sheet */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081332);--soft:light-dark(#eef4ff,#0d1c46);--ink:light-dark(#0b1a3d,#e9efff);--mute:light-dark(#4a5878,#a9b7d8);
+--blue:#0b55d6;--deep:#06246b;--sky:#2fc0ff;--line:light-dark(#d6e2fa,#1d2f62);--card:light-dark(#ffffff,#0f2050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,58px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--blue);color:#fff}.btn-main:hover{background:#0846b3}
+.btn-wa{background:#1fa855;color:#fff}
+.btn-line{border-color:currentColor;background:transparent}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+/* top strip + nav */
+.strip{background:var(--deep);color:#d9e5ff;font-size:14px;padding:8px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.strip a{text-decoration:none}.strip span{white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:74px;height:auto}
+.brand b{font:800 16px/1.05 Montserrat,sans-serif;color:var(--blue)}.brand small{display:block;font:700 11px Montserrat,sans-serif;color:var(--mute)}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
+.links a:hover{background:var(--soft);color:var(--blue)}
+.menu{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:clamp(40px,5vw,72px) max(5vw,16px) 0;text-align:center}
+.hero .lead{margin:0 auto 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--blue);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--blue);color:#fff}
+.facts div{padding:22px max(2vw,14px);border-right:1px solid #ffffff2e;text-align:center}
+.facts b{display:block;font:800 18px Montserrat,sans-serif}.facts span{font-size:14px;opacity:.85}
+/* services tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 26px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Montserrat,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.panel[hidden]{display:none}
+.ph{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--deep));aspect-ratio:4/3}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.ph.miss img{display:none}
+.ph.miss::after{content:attr(data-label);position:absolute;inset:auto 0 0 0;padding:14px 18px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(transparent,#0005)}
+.ph::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M20 46 42 26l22 20v24H20z' fill='none' stroke='%23ffffff55' stroke-width='3'/%3E%3Cpath d='M52 40 70 24l18 16v30H52' fill='none' stroke='%23ffffff35' stroke-width='3'/%3E%3C/svg%3E") center/38% no-repeat}
+.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.ticks li{padding-left:34px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='%230b55d6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+/* land board */
+.land{background:var(--deep);color:#fff}
+.land .lead{color:#c3d3f6}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.site{background:#ffffff10;border:1px solid #ffffff24;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.site .sp{aspect-ratio:16/7;border-radius:12px;margin:-8px -8px 8px}.site b{font:800 20px Montserrat,sans-serif}
+.site span{color:#c3d3f6;font-size:15px}
+.site a{margin-top:auto;padding-top:10px;color:var(--sky);font-weight:700;text-decoration:none;font-size:15px}
+.note{font-size:14px;color:#c3d3f6;margin-top:22px}
+/* gallery */
+.ghead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.arrows{display:flex;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 8px;scrollbar-width:thin}
+.track figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start}
+.track .ph{aspect-ratio:4/5}
+.track figcaption{font-weight:700;margin-top:10px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px;counter-reset:s}
+.step{border-top:4px solid var(--blue);padding-top:18px}
+.step h3::before{counter-increment:s;content:"Step " counter(s);display:block;font:700 13px "Nunito Sans",sans-serif;color:var(--blue);margin-bottom:6px}
+.step p{color:var(--mute);font-size:16px}
+/* faq */
+.faq{background:var(--soft)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;padding:18px 22px;font:700 17px Montserrat,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 22px 6px;color:var(--mute)}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.info{display:grid;gap:14px;margin-top:24px}
+.info div{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:16px 18px}
+.info svg{width:24px;height:24px;flex:none;color:var(--blue);margin-top:2px}
+.info b{display:block}.info span,.info a{color:var(--mute);text-decoration:none}
+form{align-self:start;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 20px 50px -30px #0b55d655}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.out{display:none;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.out.on{display:block}
+footer{background:#041640;color:#c3d3f6;padding:48px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .chip{background:#fff;border-radius:14px;padding:10px 12px;display:inline-block;margin-bottom:14px}
+footer .chip img{width:110px}
+footer h3{color:#fff;font-size:16px}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.copy{max-width:1240px;margin:34px auto 0;padding-top:20px;border-top:1px solid #ffffff1f;font-size:14px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 10px 30px -8px #000a}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}#waves{animation:none!important}}
+@media(max-width:960px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px max(5vw,16px) 18px;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:grid;place-items:center}
+.panel,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid #ffffff2e}
+.sites,.steps,.row2,footer .wrap{grid-template-columns:minmax(0,1fr)}.brand b{font-size:14px}.brand img{width:52px}.strip .hide{display:none}.book{display:none!important}}
+
+/* ---------- shared: services dropdown ---------- */
+.dd{position:relative}
+.dd>button{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;border:0;background:none;color:inherit;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.dd>button:hover,.dd.open>button{background:var(--soft);color:var(--blue)}
+.dd>button svg{width:14px;height:14px;transition:transform .2s}
+.dd.open>button svg{transform:rotate(180deg)}
+.sub{position:absolute;top:calc(100% + 8px);left:-8px;min-width:270px;list-style:none;margin:0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -24px #06246b66;display:none}
+.dd.open .sub{display:block}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px} /* invisible bridge over the gap so the menu stays open while the mouse moves down */
+.sub a{display:flex;flex-direction:column;padding:10px 12px;border-radius:10px}
+.sub a small{font-weight:400;color:var(--mute);font-size:13px}
+.links a[aria-current=page],.sub a[aria-current=page]{color:var(--blue);background:var(--soft)}
+
+/* ---------- service page header ---------- */
+.phero{background:var(--deep);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(80px,9vw,130px);position:relative;overflow:hidden}
+.pwave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,6vw,80px);display:block}
+.pwave path{fill:var(--bg)}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#b9cbf3;margin-bottom:18px;list-style:none;padding:0}
+.crumb li+li::before{content:"/";margin-right:8px;opacity:.6}
+.crumb a{text-decoration:none}.crumb a:hover{color:#fff}
+.phero h1{color:#fff}
+.phero .lead{color:#c9d8fa}
+.phero .ticks li::before{background-color:#ffffff1f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='%232fc0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.phero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.phero .btn-line{color:#fff}
+.frame{position:relative}
+.frame .ph,.frame video{border-radius:24px;aspect-ratio:5/4;width:100%;object-fit:cover;display:block;border:6px solid #ffffff1c;background:#0b3fb0}
+.badge{position:absolute;z-index:3;left:-18px;bottom:-22px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -20px #0009;display:flex;gap:12px;align-items:center;max-width:280px}
+:root[data-theme=dark] .badge{color:#0b1a3d}
+.badge svg{width:30px;height:30px;color:var(--blue);flex:none}
+.badge b{display:block;font:800 15px Montserrat,sans-serif}.badge span{font-size:13px;color:#4a5878}
+
+/* ---------- feature rows ---------- */
+.rows{display:grid;gap:clamp(40px,6vw,80px);margin-top:36px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.frow:nth-child(even) .ph{order:2}
+.frow .ph{aspect-ratio:4/3}
+.kicker{display:inline-block;color:var(--blue);font-weight:700;font-size:14px;margin-bottom:8px}
+
+/* ---------- photo mosaic ---------- */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:30px}
+.mosaic figure{margin:0;position:relative}
+.mosaic figure:first-child{grid-column:span 2;grid-row:span 2}
+.mosaic .ph{height:100%;aspect-ratio:auto;border-radius:18px}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;z-index:2;background:#fff;color:#0b1a3d;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+
+/* ---------- CTA band ---------- */
+.ctaband{background:var(--blue);color:#fff;border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.ctaband::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:#ffffff14}
+.ctaband h2{color:#fff;margin-bottom:.3em}.ctaband p{color:#dbe6ff;margin:0}
+.ctaband .cta{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.ctaband .btn-light{background:#fff;color:var(--blue)}
+
+/* ---------- other services ---------- */
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.oc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;text-decoration:none;background:var(--card);transition:transform .2s,border-color .2s}
+.oc:hover{transform:translateY(-3px);border-color:var(--blue)}
+.oc .ph{aspect-ratio:1;border-radius:12px}
+.oc b{display:block;font:800 17px/1.2 Montserrat,sans-serif;margin-bottom:4px}
+.oc span{color:var(--blue);font-weight:700;font-size:14px}
+
+/* ---------- land page ---------- */
+.lsite{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:26px;background:var(--card)}
+.lsite+.lsite{margin-top:22px}
+.lsite:nth-child(even) .media{order:2}
+.media video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#06246b;display:block;object-fit:cover}
+.media small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.loc{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:14px;margin-bottom:6px}
+.loc svg{width:16px;height:16px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.more div{border:1px dashed var(--line);border-radius:20px;padding:22px;background:var(--soft)}
+.more b{display:block;font:800 19px Montserrat,sans-serif;margin-bottom:4px}
+.more span{color:var(--mute);font-size:15px}
+.more a{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700;text-decoration:none;font-size:15px}
+
+/* ---------- location pin cards (sites without photos) ---------- */
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.pin{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pin:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 16px 30px -22px #0b55d688}
+.pin i{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.pin i svg{width:22px;height:22px}
+.pin b{display:block;font:700 19px/1.25 Montserrat,sans-serif}
+.pin span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.pins-h{font:700 15px "Nunito Sans",sans-serif;margin:34px 0 0;color:var(--mute)}
+.land .pin{background:#ffffff10;border-color:#ffffff24;color:#fff}
+.land .pin:hover{border-color:var(--sky)}
+.land .pin i{background:#ffffff1a;color:var(--sky)}
+.land .pin span,.land .pins-h{color:#c3d3f6}
+
+/* ---------- 404 ---------- */
+.nf{text-align:center;padding:clamp(60px,10vw,140px) max(5vw,16px)}
+.nf .big{font:800 clamp(80px,16vw,160px)/1 Montserrat,sans-serif;color:var(--blue);margin-bottom:10px}
+.nf .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+
+/* index: link under each service tab */
+.readmore{display:inline-flex;align-items:center;gap:6px;margin-left:16px;color:var(--blue);font-weight:700;text-decoration:none}
+.readmore:hover{text-decoration:underline}
+
+@media(max-width:960px){
+  .dd>button{width:100%;justify-content:space-between;padding:10px 12px}
+  .sub{position:static;display:block;box-shadow:none;border:0;padding:0 0 0 12px;background:none;min-width:0}
+  .dd>button svg{display:none}
+  .phero .wrap,.frow,.lsite,.ctaband{grid-template-columns:minmax(0,1fr)}
+  .frow:nth-child(even) .ph,.lsite:nth-child(even) .media{order:0}
+  .others,.more{grid-template-columns:minmax(0,1fr)}
+  .pins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}
+  .badge{left:12px}
+}
+@media(max-width:600px){.badge{position:relative;left:auto;bottom:auto;margin:-28px 14px 0;max-width:none}}
+@media(max-width:600px){
+  .pins{grid-template-columns:minmax(0,1fr)}
+  .mosaic figure:first-child{grid-column:span 2;grid-row:span 1}
+  .readmore{margin:14px 0 0;display:flex}
+}
+
+/* ---------- home hero photos (replaces the drawn houses) ---------- */
+.scene{position:relative;margin:40px calc(-1 * max(5vw,16px)) 0;padding:0 max(5vw,16px) clamp(30px,4.5vw,64px)}
+.hp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:clamp(10px,1.4vw,18px);align-items:end;max-width:1240px;margin:0 auto;height:clamp(300px,36vw,480px)}
+.hp .ph{aspect-ratio:auto;height:100%;border-radius:22px 22px 0 0;box-shadow:0 30px 60px -30px #06246b88}
+.hp .hp-side{height:78%}
+.hp .hp-main img{object-position:50% 60%}
+.hwave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(60px,9vw,130px);display:block;z-index:4}
+@media(max-width:600px){.hp{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);height:280px}.hp .hp-side{height:70%}.hp .ph{border-radius:14px 14px 0 0}}
